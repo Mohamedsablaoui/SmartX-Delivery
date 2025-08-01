@@ -1,0 +1,91 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deliveries</title>
+    <link rel="stylesheet" href="Deliveries.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside>
+        <div class="Title">
+            <h2 class="Logo">Smart<span style="color: blue;">X</span> Delivery</h2>
+        </div>
+        <div class="mainMenu">
+            <p>MAIN MENU</p>
+            <a href="Dashboard.html"><button><i class="fa-solid fa-chart-bar"></i>Dashboard</button></a>
+            <a href="NewOrder.html"><button><i class="fa-solid fa-plus"></i>Create Order</button></a>
+            <a href="Tracking.html"><button><i class="fa-solid fa-crosshairs"></i>Tracking</button></a>
+            <a href="Orders.html"><button ><i class="fa-solid fa-box"></i>Orders</button></a>
+            <a href="Deliveries.html"><button class="active"><i class="fa-solid fa-truck"></i>Deliveries</button></a>
+            <a href="AboutUs.html"><button><i class="fa-solid fa-info"></i>About Us</button></a>
+        </div>
+    </aside>
+    <div class="orderPage">
+    <nav class="navBar">
+        <div class="side">
+        <div class="toggleSideBar">
+        <i class="fa-solid fa-bars"></i>
+        </div>
+        <h1>Deliveries</h1>
+        </div>
+        <div class="buttons">
+            <button><i class="fa-solid fa-filter"></i> Filter</button>
+            <i class="fa-solid fa-bell"></i>
+            <a href="login.html"><i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </nav>
+    <main class="mainSection">
+        <div class="container">
+            <h1>Active Deliveries</h1>
+            <p>Manage and track deliveries currently in progress.</p>
+
+<div class="Orders activeDeliveries"></div>
+
+        </div>
+        <div class="driverWorkload">
+            <h1>Driver Workload</h1>
+            <p>Manage and track deliveries currently in progress.</p>
+            <div class="card">
+                <i class="fa-solid fa-user"></i>
+                <div class="data">
+                <h5>Yassine</h5>
+                </div>
+                <div class="side">
+                    <p>1 Active</p>
+                </div>
+                </div>
+                <div class="card">
+                <i class="fa-solid fa-user"></i>
+                <div class="data">
+                <h5>Aymen</h5>
+                </div>
+                <div class="side">
+                    <p>1 Active</p>
+                </div>
+                </div>
+                <div class="card">
+                <i class="fa-solid fa-user"></i>
+                <div class="data">
+                <h5>Ahmed</h5>
+                </div>
+                <div class="side">
+                    <p style="background-color: red; color: white;">pending</p>
+                </div>
+                </div>
+        </div>
+    </div>
+
+    </main>
+    </div>
+    </body>
+    <script src="sideBar.js"></script>
+    <script src="deliveries.js"></script>
+<script src="ordersManager.js"></script>
+<script>
+
+</script>
+
+    </html>

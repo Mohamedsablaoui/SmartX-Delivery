@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Order</title>
+    <link rel="stylesheet" href="NewOrder.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside>
+        <div class="Title">
+            <h2 class="Logo">Smart<span style="color: blue;">X</span> Delivery</h2>
+        </div>
+        <div class="mainMenu">
+            <p>MAIN MENU</p>
+            <a href="Dashboard.html"><button><i class="fa-solid fa-chart-bar"></i>Dashboard</button></a>
+            <a href="NewOrder.html"><button class="active"><i class="fa-solid fa-plus"></i>Create Order</button></a>
+            <a href="Tracking.html"><button><i class="fa-solid fa-crosshairs"></i>Tracking</button></a>
+            <a href="Orders.html"><button ><i class="fa-solid fa-box"></i>Orders</button></a>
+            <a href="Deliveries.html"><button><i class="fa-solid fa-truck"></i>Deliveries</button></a>
+            <a href="AboutUs.html"><button><i class="fa-solid fa-info"></i>About Us</button></a>
+        </div>
+    </aside>
+    <div class="orderPage">
+    <nav class="navBar">
+        <div class="side">
+            <div class="toggleSideBar">
+        <i class="fa-solid fa-bars"></i>
+        </div>
+        <h1>Create Order</h1>
+        </div>
+        <div class="buttons">
+            <button><i class="fa-solid fa-filter"></i> Filter</button>
+            <i class="fa-solid fa-bell"></i>
+            <a href="login.html"><i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </nav>
+    <div class="mainSection">
+        <div class="header">
+        <h1>Create New Order</h1>
+        <p>Fill in the details to create a new delivery order</p>
+        </div>
+        <form action="">
+            <div class="nameContainer">
+                <label for="name">Costumer Name</label>
+                <div class="nameInput">
+                    <input id="nameInput" placeholder="Customer Name">
+                    
+                </div>
+            </div>
+                <div class="numContainer">
+                <label for="number">Phone Number</label>
+                <div class="numInput">
+                    <input type="number" placeholder="Enter phone number">
+                    
+                </div>
+            </div>
+            <div class="pickupAddress">
+                <label for="address">Pickup Address</label>
+                <div class="pickUpAddressInput">
+                    <input id="locationInput" placeholder="Customer Location">
+                    
+            </div>
+            </div>
+                <div class="deliveryAddress">
+                <label for="number">Delivery Address</label>
+                <div class="deliveryAddressInput">
+                <input id="deliveryInput" placeholder="Delivery Place">
+                
+            </div>
+                        <div class="loactionContainer">
+        <div class="locationTitle">Tunisia Location Details</div>
+        
+        <div class="formRow">
+            <div class="gouvernorat">
+                <label for="gouvernorat">Gouvernorat *</label>
+                <select id="gouvernorat" required>
+                    <option value="">Select Gouvernorat</option>
+                </select>
+            </div>
+            <div class="delegation">
+                <label for="delegation">Delegation *</label>
+                <select id="delegation" required disabled>
+                    <option value="">Select Delegation</option>
+                </select>
+            </div>
+            <div class="locality">
+                <label for="locality">Locality *</label>
+                <select id="locality" required disabled>
+                    <option value="">Select Locality</option>
+                </select>
+            </div>
+        </div>
+        
+        <div id="postalCode" class="postal-code">
+            📮 Postal Code: <span id="postalCodeValue"></span>
+        </div>
+    </div>
+        <div class="SpecialInstructionContainer">
+                    <label class="label" for="notes">
+                        Special Instructions
+                    </label>
+                    <textarea id="notes" class="textarea" placeholder="Any special delivery instructions..."></textarea>
+                </div>
+                <button type="button" id="createOrderBtn" onclick="createOrder()">Create Order</button>
+        </form>
+    </div>
+    </div>
+</body>
+<script src="script.js" ></script>
+<script src="sideBar.js"></script>
+<script>
+document.getElementById("createOrderBtn").addEventListener("click", () => {
+  const name = document.getElementById("nameInput").value.trim();
+  const delivery = document.getElementById("deliveryInput").value.trim();
+  const location = document.getElementById("locationInput").value.trim();
+
+  if (!name || !delivery || !location) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  // Generate dynamic ID like DEL001
+  const orders = JSON.parse(localStorage.getItem("deliveries")) || [];
+  const orderId = `DEL${String(orders.length + 1).padStart(3, '0')}`;
+
+  const order = {
+    id: orderId,
+    name,
+    delivery,
+    location,
+    status: "Pending",
+    createdAt: new Date().toISOString(),
+    pickedAt: null,
+    deliveredAt: null,
+    driver: {
+      name: "Mohamed Ali",
+      phone: "+216-55 1234 56",
+      currentLocation: "Sousse"
+    }
+  };
+
+  orders.push(order);
+  localStorage.setItem("deliveries", JSON.stringify(orders));
+
+  alert(`Order ${orderId} created successfully!`);
+});
+</script>
+</html>
+

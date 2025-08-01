@@ -1,0 +1,91 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking</title>
+    <link rel="stylesheet" href="Tracking.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside>
+        <div class="Title">
+            <h2 class="Logo">Smart<span style="color: blue;">X</span> Delivery</h2>
+        </div>
+        <div class="mainMenu">
+            <p>MAIN MENU</p>
+            <a href="Dashboard.html"><button><i class="fa-solid fa-chart-bar"></i>Dashboard</button></a>
+            <a href="NewOrder.html"><button><i class="fa-solid fa-plus"></i>Create Order</button></a>
+            <a href="Tracking.html"><button class="active"><i class="fa-solid fa-crosshairs"></i>Tracking</button></a>
+            <a href="Orders.html"><button ><i class="fa-solid fa-box"></i>Orders</button></a>
+            <a href="Deliveries.html"><button><i class="fa-solid fa-truck"></i>Deliveries</button></a>
+            <a href="AboutUs.html"><button><i class="fa-solid fa-info"></i>About Us</button></a>
+        </div>
+    </aside>
+    <div class="orderPage">
+    <nav class="navBar">
+        <div class="side">
+        <div class="toggleSideBar">
+        <i class="fa-solid fa-bars"></i>
+        </div>
+        <h3>Tracking</h3>
+        </div>
+        <div class="buttons">
+            <button><i class="fa-solid fa-filter"></i> Filter</button>
+            <i class="fa-solid fa-bell"></i>
+            <a href="login.html"><i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </nav>
+    <main class="mainSection">
+        <div class="searchArea">
+        <input type="text" placeholder="Enter tracking code..." id="trackingInput">
+        <button id="searchBtn"><i class="fa-brands fa-searchengin"></i> Search</button>
+        </div>
+        <div class="liveTrackingMap">
+            <h1>Live Tracking Map</h1>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6784331.687693497!2d4.270647872638384!3d33.87260179907944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x125595448316a4e1%3A0x3a84333aaa019bef!2sTunisie!5e0!3m2!1sfr!2stn!4v1753782605042!5m2!1sfr!2stn" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="deliveryTimeLine" id="timeline">
+<h1>Delivery Timeline</h1>
+<div class="data">
+    <i class="fa-solid fa-clock"></i>
+    <p id="timelineStatus">Enter a tracking code to see the timeline.</p>
+</div>
+</div>
+
+<div class="deliveryDetais" id="driverCard" style="display: none;">
+<h3>Driver Info</h3>
+<p><strong>Name:</strong> <span id="driverName"></span></p>
+<p><strong>Phone:</strong> <span id="driverPhone"></span></p>
+<p><strong>Current Location:</strong> <span id="driverLocation"></span></p>
+</div>
+    </main>
+    </div>
+    </body>
+    <script src="sideBar.js"></script>
+    <script src="tracking.js"></script>
+    <script>
+document.getElementById("searchBtn").addEventListener("click", () => {
+let code = document.getElementById("trackingCode").value.trim();
+let orders = JSON.parse(localStorage.getItem("deliveries")) || [];
+let order = orders.find(o => o.id === code);
+
+if (!order) {
+    document.getElementById("timelineContent").innerText = "No order found with this code.";
+    document.getElementById("driverInfo").innerText = "No delivery details to display.";
+    return;
+}
+let timeline = `Order created at: ${new Date(order.createdAt).toLocaleString()}`;
+if (order.pickedAt) timeline += `\nPicked up at: ${new Date(order.pickedAt).toLocaleString()}`;if (order.deliveredAt) timeline += `\nDelivered at: ${new Date(order.deliveredAt).toLocaleString()}`;
+document.getElementById("timelineContent").innerText = timeline;
+
+document.getElementById("driverInfo").innerHTML = `
+    <strong>Driver Name:</strong> ${order.driver.name}<br>
+    <strong>Phone:</strong> ${order.driver.phone}<br>
+    <strong>Current Location:</strong> ${order.driver.currentLocation}
+`;
+});
+<script>
+
+</html> 

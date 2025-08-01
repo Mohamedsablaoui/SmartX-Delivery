@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="Dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside>
+        <div class="Title">
+            <h2 class="Logo">Smart<span style="color: blue;">X</span> Delivery</h2>
+        </div>
+        <div class="mainMenu">
+            <p>MAIN MENU</p>
+            <a href="Dashboard.html"><button class="active"><i class="fa-solid fa-chart-bar"></i>Dashboard</button></a>
+            <a href="NewOrder.html"><button><i class="fa-solid fa-plus"></i>Create Order</button></a>
+            <a href="Tracking.html"><button><i class="fa-solid fa-crosshairs"></i>Tracking</button></a>
+            <a href="Orders.html"><button ><i class="fa-solid fa-box"></i>Orders</button></a>
+            <a href="Deliveries.html"><button><i class="fa-solid fa-truck"></i>Deliveries</button></a>
+            <a href="AboutUs.html"><button><i class="fa-solid fa-info"></i></i>About Us</button></a>
+        </div>
+    </aside>
+    <div class="orderPage">
+    <nav class="navBar">
+        <div class="side">
+            <div class="toggleSideBar">
+        <i class="fa-solid fa-bars"></i>
+        </div>
+        <h1>Dashboard</h1>
+        </div>
+        <div class="buttons">
+            <button><i class="fa-solid fa-filter"></i> Filter</button>
+            <i class="fa-solid fa-bell"></i>
+            <a href="login.html"><i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </nav>
+    <main class="mainSection">
+        <div class="card card1">
+            <div class="header">
+                <p>Total Orders</p>
+                <i class="fa-solid fa-box-open" style="color: rgb(100, 100, 229);"></i>
+            </div>
+                <div class="value">
+                <h2>1,234</h2> 
+                <p>+12% from last month</p>
+                </div>
+        </div>
+        <div class="card card2">
+            <div class="header">
+                <p>In Transit</p>
+                <i class="fa-solid fa-truck" style="color: #e06b0b;"></i>
+            </div>
+            <div class="value">
+                <h2>89</h2> 
+                <p style="color: orange;">Active deliveries</p>
+            </div>
+        </div>
+        <div class="card card3">
+            <div class="header">
+                <p>Delivered</p>
+                <i class="fa-solid fa-check" style="color: #63E6BE;"></i>
+            </div>
+            <div class="value">
+                <h2>1,145</h2> 
+                <p>98.2% success rate</p>
+            </div>
+        </div>
+        <div class="card card4">
+            <div class="header">
+                <p>Pending</p>
+                <i class="fa-solid fa-clock" style="color: #fd8c30;"></i>
+            </div>
+            <div class="value">
+                <h2>23</h2> 
+                <p style="color: darkorange;">Awaiting pickup</p>
+            </div>
+        </div>
+        <div class="card card5">
+            <div class="header">
+            <h1>Live Delivery Map</h1>
+            <p>Real-time overview of active deliveries</p>
+            </div>  
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6784331.687693497!2d4.270647872638384!3d33.87260179907944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x125595448316a4e1%3A0x3a84333aaa019bef!2sTunisie!5e0!3m2!1sfr!2stn!4v1753782605042!5m2!1sfr!2stn" width="600" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="card card6">
+            <div class="chart">
+                <canvas class="chart1"></canvas>
+            </div>
+        </div>
+        <div class="card7">
+            <div class="header">
+                <h2>Upcoming Deliveries</h2>
+                <p>Deliveries scheduled for today</p>
+            </div>
+            <div class="ordersList">
+                <div class="order order1">
+                <i class="fa-solid fa-calendar-week" style="color: #74C0FC;"></i>
+                <div class="textContent">
+                    <h4>Order DEL004 to 789 Elm St</h4>
+                    <p>Scheduled: 1:00 PM - 2:00 PM</p>
+                </div>
+                </div>
+                <div class="order order2">
+                <i class="fa-solid fa-calendar-week" style="color: #74C0FC;"></i>
+                    <div class="textContent">
+                    <h4>Order DEL004 to 789 Elm St</h4>
+                    <p>Scheduled: 1:00 PM - 2:00 PM</p>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div class="card8">
+            <div class="header">
+                <h2>Top Performing Drivers</h2>
+                <p>Drivers with most successful deliveries</p>
+            </div>
+            <div class="driversList">
+                <div class="driver driver1">
+                <i class="fa-regular fa-user" style="color: #63E6BE;"></i>
+                <div class="textContent">
+                    <h4>Ahmed Sablaoui</h4>
+                    <p>50 deliveries this week</p>
+                </div>
+                </div>
+                <div class="driver driver2">
+                <i class="fa-regular fa-user" style="color: #63E6BE;"></i>
+                    <div class="textContent">
+                    <h4>Yassine Zarrouk</h4>
+                    <p>61 deliveries this week</p>
+                </div>
+                </div>
+                <div class="driver driver3">
+                <i class="fa-regular fa-user" style="color: #63E6BE;"></i>
+                    <div class="textContent">
+                    <h4>Amen allah alouani</h4>
+                    <p>56 deliveries this week</p>
+                </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="main.js"></script>
+    <script src="sideBar.js"></script>
+</body>
+</html>
+

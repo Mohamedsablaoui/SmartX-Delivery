@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="container">
+        <div class="tabSwitcher">
+            <div class="tabIndicator"></div>
+            <button class="tabBtn1">Sign in</button>
+            <button class="tabBtn2">Sign Up</button>
+        </div>
+        <div class="formContainer">
+        <div class="loginContainer">
+            <div class="textContent">
+                <h1>Welcome Back</h1>
+                <p>Sign in to your account to continue</p>
+            </div>
+            <form action="Dashboard.html">
+                <label for="email">Email Address</label>
+                <div class="emailContainer">
+                    <input type="email" placeholder="Enter your email" class="email" required>
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <label for="password">Password</label>
+                <div class="passwordContainer">
+                    <input type="password" placeholder="Enter Your Password" class="password" required>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <a href="Dashboard.html"><button>Sign in</button></a>
+            </form>
+        </div>
+        <div class="registrationContainer">
+            <div class="textContent">
+                <h1>Create Account</h1>
+                <p>Sign in to your account to continue</p>
+                <form action="login">
+                    <label for="name">Full Name</label>
+                    <div class="nameContainer">
+                        <input type="text" placeholder="Enter your full name" required>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                    <label for="email">Email Address</label>
+                    <div class="emailContainer">
+                    <input type="email" placeholder="Enter your email" class="email" required>
+                    <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <label for="password">Password</label>
+                    <div class="passwordContainer">
+                    <input type="password" placeholder="Create a Password" class="password" required>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <label for="confirmPassword">Confirm Password</label>
+                <div class="confirmPasswordContainer">
+                    <input type="password" placeholder="Confirm your password" class="password" required>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <a href=""></a><button class="accountCreated">Sign Up</button>
+                </form>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script src="script2.js"></script>
+</body>
+
+</html>
